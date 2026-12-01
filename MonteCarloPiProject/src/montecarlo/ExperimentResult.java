@@ -1,14 +1,11 @@
-
 package montecarlo;
 public class ExperimentResult {
-
     private double estimatedPi;
-    private long runtime;
+    private double runtime;
     private double absoluteError;
     private int numThreads;
     private double speedup;
-
-    public ExperimentResult(double estimatedPi, long runtime, double absoluteError, int numThreads, double speedup) {
+    public ExperimentResult(double estimatedPi, double runtime, double absoluteError, int numThreads, double speedup) {
         this.estimatedPi = estimatedPi;
         this.runtime = runtime;
         this.absoluteError = absoluteError;
