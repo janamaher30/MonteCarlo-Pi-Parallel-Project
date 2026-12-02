@@ -40,6 +40,7 @@ public class ParallelPiEstimator implements PiEstimator{
             executor.shutdownNow();
             throw new RuntimeException("A task failed",e.getCause());
         }finally {
+            executor.shutdown();
         }
     }
 }
