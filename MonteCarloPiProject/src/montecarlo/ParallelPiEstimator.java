@@ -33,14 +33,13 @@ public class ParallelPiEstimator implements PiEstimator{
             }
             return 4.0*totalHits/totalPoints;
         }catch(InterruptedException e){
+            executor.shutdownNow();
             Thread.currentThread().interrupt();
-            throw new RuntimeException(
-                    "Parallel execution interrupted",e
-            );
+            throw new RuntimeException("Parallel execution interrupted",e);
         }catch(ExecutionException e){
-            throw new RuntimeException("A task failed",e);
-        }finally{
-            executor.shutdown();
+            executor.shutdownNow();
+            throw new RuntimeException("A task failed",e.getCause());
+        }finally {
         }
     }
 }

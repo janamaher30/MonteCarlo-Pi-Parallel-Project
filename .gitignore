@@ -1,3 +1,7 @@
 /MonteCarloPiProject/build/
 /MonteCarloPiProject/dist/
-/nbproject/private/
+/MonteCarloPiProject/nbproject/private/
+out/
+.idea/
+*.iml
+java
